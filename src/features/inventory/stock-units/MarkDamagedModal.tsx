@@ -76,7 +76,7 @@ export function MarkDamagedModal({
       <section
         aria-labelledby="mark-damaged-title"
         aria-modal="true"
-        className="w-full max-w-lg rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+        className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-lg overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
         role="dialog"
       >
         <div className="flex gap-3">

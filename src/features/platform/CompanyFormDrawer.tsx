@@ -411,7 +411,7 @@ export function CompanyFormDrawer({
                           <input id="admin-email" className={fieldClass} type="email" {...register('admin_email')} />
                           {fieldError('admin_email')}
                         </div>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <div>
                             <label className={labelClass} htmlFor="admin-first-name">First name</label>
                             <input id="admin-first-name" className={fieldClass} {...register('admin_first_name')} />

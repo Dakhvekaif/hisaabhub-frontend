@@ -161,7 +161,7 @@ function MetricCard({
   icon: typeof Boxes
 }) {
   return (
-    <article className="rounded-lg border border-slate-200 bg-white p-4 dark:border-[#343942] dark:bg-[#22252A] sm:p-5">
+    <article className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 dark:border-[#343942] dark:bg-[#22252A] sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium text-slate-500 dark:text-[#9CA3AF]">
           {label}
@@ -181,7 +181,7 @@ function MetricSkeleton() {
     <div
       aria-label="Loading dashboard metric"
       aria-busy="true"
-      className="rounded-lg border border-slate-200 bg-white p-4 dark:border-[#343942] dark:bg-[#22252A] sm:p-5"
+      className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 dark:border-[#343942] dark:bg-[#22252A] sm:p-5"
     >
       <Skeleton className="h-4 w-28" />
       <Skeleton className="mt-5 h-7 w-36" />
@@ -202,9 +202,9 @@ function Panel({
   className?: string
 }) {
   return (
-    <section className={`overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}>
-      <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-[#343942] sm:px-5">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E5E7EB]">{title}</h2>
+    <section className={`min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}>
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-[#343942] sm:px-5">
+        <h2 className="min-w-0 text-sm font-semibold text-slate-900 dark:text-[#E5E7EB]">{title}</h2>
         {action}
       </header>
       {children}
@@ -222,9 +222,9 @@ function OperationalStrip({ data }: { data: DashboardData }) {
   ]
 
   return (
-    <div className="grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-[#343942] dark:bg-[#22252A] sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-[#343942] dark:bg-[#22252A] sm:grid-cols-2 lg:grid-cols-5">
       {items.map((item) => (
-        <div key={item.label}>
+        <div className="min-w-0" key={item.label}>
           <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">{item.label}</p>
           <p className="mt-1 text-right text-sm font-semibold text-slate-800 tabular-nums dark:text-[#E5E7EB]">{item.value}</p>
         </div>
@@ -268,7 +268,7 @@ function IncomeExpenseChart({
   }))
 
   return (
-    <div className="h-64 px-2 py-4 sm:px-4">
+    <div className="h-64 min-w-0 w-full px-2 py-4 sm:h-72 sm:px-4">
       <ResponsiveContainer height="100%" width="100%">
         <BarChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
           <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
@@ -317,7 +317,7 @@ function LowStockTable({
   if (!items?.length) return <WidgetUnavailable message="No low-stock products need attention." />
 
   return (
-    <div className="overflow-x-auto">
+    <div className="w-full min-w-0 overflow-x-auto">
       <table className="w-full min-w-[560px] text-left text-sm">
         <thead className="bg-slate-50 text-xs font-medium text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
           <tr>
@@ -388,7 +388,7 @@ function RecentInvoices({
   if (!invoices?.length) return <WidgetUnavailable message="No sales invoices found." />
 
   return (
-    <div className="overflow-x-auto">
+    <div className="w-full min-w-0 overflow-x-auto">
       <table className="w-full min-w-[560px] text-left text-sm">
         <thead className="bg-slate-50 text-xs font-medium text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
           <tr>
@@ -446,7 +446,7 @@ function AdminMetrics({ data }: { data: DashboardData }) {
       : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard
         icon={Boxes}
         label="Warehouse Stock Value"
@@ -484,7 +484,7 @@ function AdminMetrics({ data }: { data: DashboardData }) {
 
 function StaffMetrics({ data }: { data: DashboardData }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard icon={Boxes} label="Units In Stock" subtext="Across your warehouses" value={formatCount(getUnitsInStock(data))} />
       <MetricCard icon={Package} label="Low-Stock Items" subtext="Products to review" value={formatCount(data.low_stock_count)} />
       <MetricCard icon={Truck} label="Pending Shipments" subtext="Awaiting fulfillment" value={formatCount(data.pending_shipments_count)} />
@@ -544,7 +544,7 @@ export function DashboardPage() {
       </header>
 
       {dashboardQuery.isLoading ? (
-        <div aria-busy="true" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div aria-busy="true" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((item) => <MetricSkeleton key={item} />)}
         </div>
       ) : dashboardQuery.error ? (
@@ -557,7 +557,7 @@ export function DashboardPage() {
             <>
               <AdminMetrics data={data} />
               <OperationalStrip data={data} />
-              <div className={`grid gap-5 ${reportsEnabled ? 'xl:grid-cols-2' : ''}`}>
+              <div className={`grid min-w-0 grid-cols-1 gap-5 ${reportsEnabled ? 'xl:grid-cols-2' : ''}`}>
                 {reportsEnabled && (
                   <Panel title="Income vs. Expense">
                     <IncomeExpenseChart

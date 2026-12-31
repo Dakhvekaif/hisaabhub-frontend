@@ -4,7 +4,7 @@ export function AppFooter({ className }: { className?: string }) {
   return (
     <footer
       className={cn(
-        'w-full text-center text-xs text-slate-500 dark:text-[#9CA3AF]',
+        'w-full px-4 py-4 text-center text-xs text-slate-500 dark:text-[#9CA3AF]',
         className,
       )}
     >

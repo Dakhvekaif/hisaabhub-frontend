@@ -148,7 +148,7 @@ function ConfirmationDialog({
       <section
         aria-labelledby="purchase-bill-action-title"
         aria-modal="true"
-        className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+        className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
         role="alertdialog"
       >
         <h2

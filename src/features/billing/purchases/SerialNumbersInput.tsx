@@ -64,7 +64,7 @@ export function SerialNumbersInput({
       <div className="flex flex-wrap items-center gap-2">
         <input
           aria-label={`Add serial numbers for line ${rowIndex + 1}`}
-          className={`${fieldClass} min-w-[180px] flex-1`}
+          className={`${fieldClass} w-full min-w-0 sm:min-w-[180px] sm:flex-1`}
           disabled={disabled}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={handleKeyDown}

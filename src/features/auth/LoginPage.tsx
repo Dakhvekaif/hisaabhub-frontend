@@ -133,7 +133,7 @@ export function LoginPage() {
           </form>
         </section>
       </div>
-      <AppFooter className="mt-auto pb-2" />
+      <AppFooter className="mt-auto" />
     </main>
   )
 }

@@ -173,7 +173,7 @@ export function VouchersPage() {
       <section className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
         <div className="space-y-3 border-b border-slate-200 p-4 dark:border-[#343942]">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="min-w-[220px] flex-1">
+            <label className="w-full sm:min-w-[220px] sm:flex-1">
               <span className="sr-only">Search vouchers</span>
               <span className="relative block">
                 <Search
@@ -208,7 +208,7 @@ export function VouchersPage() {
             <label>
               <span className="sr-only">Filter vouchers by reversal status</span>
               <select
-                className="min-w-[150px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[150px] sm:w-auto"
                 onChange={(event) => {
                   setReversal(event.target.value as ReversalFilter)
                   setPage(1)
@@ -246,7 +246,7 @@ export function VouchersPage() {
         {vouchersQuery.isLoading ? (
           <div aria-busy="true" className="space-y-4 p-4" role="status">
             {Array.from({ length: 6 }, (_, index) => (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-7" key={index}>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-7" key={index}>
                 {Array.from({ length: 7 }, (_, cell) => (
                   <div
                     className="h-5 animate-pulse rounded bg-slate-100 dark:bg-[#2A2E35]"
@@ -279,7 +279,7 @@ export function VouchersPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[1180px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>

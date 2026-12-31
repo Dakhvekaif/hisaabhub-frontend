@@ -253,7 +253,7 @@ export function PartiesPage() {
               </button>
             ))}
           </div>
-          <label className="relative min-w-[220px] flex-1">
+          <label className="relative w-full sm:min-w-[220px] sm:flex-1">
             <span className="sr-only">Search customers and vendors</span>
             <Search
               aria-hidden="true"
@@ -309,7 +309,7 @@ export function PartiesPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>
@@ -419,7 +419,7 @@ export function PartiesPage() {
           <section
             aria-labelledby="party-delete-title"
             aria-modal="true"
-            className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+            className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
             role="alertdialog"
           >
             <h2

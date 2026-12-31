@@ -171,7 +171,7 @@ export function ExpensesPage() {
 
       <section className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
         <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4 dark:border-[#343942]">
-          <label className="min-w-[220px] flex-1">
+          <label className="w-full sm:min-w-[220px] sm:flex-1">
             <span className="sr-only">Search expenses</span>
             <span className="relative block">
               <Search
@@ -193,7 +193,7 @@ export function ExpensesPage() {
           <label>
             <span className="sr-only">Filter expenses by category</span>
             <select
-              className="min-w-[190px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[190px] sm:w-auto"
               onChange={(event) => {
                 setExpenseLedger(event.target.value)
                 setPage(1)
@@ -224,7 +224,7 @@ export function ExpensesPage() {
           <label>
             <span className="sr-only">Filter expenses by status</span>
             <select
-              className="min-w-[150px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[150px] sm:w-auto"
               onChange={(event) => {
                 setStatus(event.target.value as ExpenseStatusFilter)
                 setPage(1)
@@ -253,7 +253,7 @@ export function ExpensesPage() {
             <div className="space-y-4 p-4">
               {Array.from({ length: 5 }, (_, index) => (
                 <div
-                  className="grid grid-cols-2 gap-4 sm:grid-cols-5"
+                  className="grid grid-cols-1 gap-4 sm:grid-cols-5"
                   key={index}
                 >
                   {Array.from({ length: 5 }, (_, cell) => (
@@ -289,7 +289,7 @@ export function ExpensesPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>
@@ -367,7 +367,7 @@ export function ExpensesPage() {
           <section
             aria-labelledby="cancel-expense-title"
             aria-modal="true"
-            className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+            className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
             role="dialog"
           >
             <h2

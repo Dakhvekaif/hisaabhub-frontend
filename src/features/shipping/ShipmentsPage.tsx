@@ -117,7 +117,7 @@ export function ShipmentsPage() {
 
       <section className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
         <div className="space-y-4 border-b border-slate-200 p-4 dark:border-[#343942]">
-          <label className="relative block min-w-[220px]">
+          <label className="relative block w-full sm:min-w-[220px] sm:w-auto">
             <span className="sr-only">Search shipments</span>
             <Search
               aria-hidden="true"
@@ -157,7 +157,7 @@ export function ShipmentsPage() {
         </div>
 
         {shipmentsQuery.isLoading ? (
-          <div aria-busy="true" className="overflow-x-auto">
+          <div aria-busy="true" className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[1050px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>
@@ -209,7 +209,7 @@ export function ShipmentsPage() {
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            <div className="w-full min-w-0 overflow-x-auto">
               <table className="w-full min-w-[1050px] text-left text-sm">
                 <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                   <tr>

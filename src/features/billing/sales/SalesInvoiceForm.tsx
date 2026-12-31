@@ -317,7 +317,7 @@ function StockUnitPicker({
       <div className="flex flex-wrap gap-2">
         <input
           aria-label="Search serial numbers"
-          className="min-w-[180px] flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-500 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-500 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[180px] sm:flex-1"
           onChange={(event) => {
             setSearch(event.target.value)
             setPage(1)
@@ -328,7 +328,7 @@ function StockUnitPicker({
         {warehouses.length > 1 && (
           <select
             aria-label="Filter stock units by warehouse"
-            className="min-w-[170px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[170px] sm:w-auto"
             onChange={(event) => {
               setWarehouseId(event.target.value)
               setPage(1)
@@ -1004,7 +1004,7 @@ export function SalesInvoiceForm({ invoiceId }: SalesInvoiceFormProps) {
           </div>
 
           <div className="flex flex-wrap items-end gap-2">
-            <div className="min-w-[220px] flex-1">
+            <div className="w-full sm:min-w-[220px] sm:flex-1">
               <label
                 className="mb-1 block text-xs font-medium text-slate-600 dark:text-[#9CA3AF]"
                 htmlFor="product-search"

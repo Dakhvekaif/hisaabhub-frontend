@@ -133,7 +133,7 @@ export function UsersTab() {
         </button>
       </header>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
+      <div className="w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
         {usersQuery.isLoading ? (
           <div className="flex min-h-48 items-center justify-center gap-2 text-sm text-slate-500 dark:text-[#9CA3AF]">
             <LoaderCircle aria-hidden="true" className="animate-spin" size={17} />
@@ -292,7 +292,7 @@ export function UsersTab() {
           <section
             aria-labelledby="user-deactivation-title"
             aria-modal="true"
-            className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+            className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
             role="alertdialog"
           >
             <h2

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
@@ -32,6 +33,7 @@ const pageTitles: Record<string, { title: string; description: string }> = {
 
 export function AppShell() {
   const { pathname } = useLocation()
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const normalizedPathname = pathname.replace(/\/+$/, '') || '/'
   const page =
     pageTitles[normalizedPathname] ??
@@ -46,15 +48,61 @@ export function AppShell() {
             ? { title: 'Purchase Bill', description: 'Review a vendor bill' }
       : { title: 'Page not found', description: 'The requested page could not be found' })
 
+  useEffect(() => {
+    setMobileSidebarOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileSidebarOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [mobileSidebarOpen])
+
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#191B1F]">
-      <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar title={page.title} description={page.description} />
-        <main className="flex-1 p-5 sm:p-7">
+    <div className="flex min-h-screen min-w-0 bg-slate-50 dark:bg-[#191B1F]">
+      <Sidebar className="hidden lg:flex" />
+      <div
+        aria-hidden={!mobileSidebarOpen}
+        className={`fixed inset-0 z-50 lg:hidden ${mobileSidebarOpen ? '' : 'pointer-events-none'}`}
+        inert={!mobileSidebarOpen}
+      >
+        <button
+          aria-label="Close navigation menu"
+          className={`absolute inset-0 z-0 bg-black/50 transition-opacity duration-200 ${
+            mobileSidebarOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={() => setMobileSidebarOpen(false)}
+          tabIndex={mobileSidebarOpen ? 0 : -1}
+          type="button"
+        />
+        <Sidebar
+          className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transition-transform duration-200 ease-out ${
+            mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+          mobile
+          onClose={() => setMobileSidebarOpen(false)}
+        />
+      </div>
+      <div className="min-w-0 flex-1 flex flex-col overflow-x-hidden">
+        <Topbar
+          description={page.description}
+          onMenuClick={() => setMobileSidebarOpen(true)}
+          title={page.title}
+        />
+        <main className="min-w-0 flex-1 p-5 sm:p-7">
           <Outlet />
         </main>
-        <AppFooter className="px-4 pb-4" />
+        <AppFooter />
       </div>
     </div>
   )

@@ -205,7 +205,7 @@ export function PurchaseBillsPage() {
             ))}
           </div>
           <div className="flex flex-wrap gap-3">
-            <label className="relative min-w-[220px] flex-1">
+            <label className="relative w-full sm:min-w-[220px] sm:flex-1">
               <span className="sr-only">Search purchase bills</span>
               <Search
                 aria-hidden="true"
@@ -225,7 +225,7 @@ export function PurchaseBillsPage() {
             <label>
               <span className="sr-only">Filter by payment status</span>
               <select
-                className="min-w-[155px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[155px] sm:w-auto"
                 onChange={(event) => {
                   setPaymentStatus(event.target.value as PaymentFilter)
                   setPage(1)
@@ -241,7 +241,7 @@ export function PurchaseBillsPage() {
             <label>
               <span className="sr-only">Filter by vendor</span>
               <select
-                className="min-w-[180px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[180px] sm:w-auto"
                 onChange={(event) => {
                   setVendor(event.target.value)
                   setPage(1)
@@ -293,7 +293,7 @@ export function PurchaseBillsPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[950px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>

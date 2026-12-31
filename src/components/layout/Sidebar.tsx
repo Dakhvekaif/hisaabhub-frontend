@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   Boxes,
   Building2,
+  X,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -29,6 +30,12 @@ interface SidebarLink {
 interface SidebarSection {
   title: string
   links: SidebarLink[]
+}
+
+interface SidebarProps {
+  className?: string
+  mobile?: boolean
+  onClose?: () => void
 }
 
 const operationsLinks = Object.values(moduleRegistry)
@@ -98,7 +105,7 @@ const platformSections: SidebarSection[] = [
   },
 ]
 
-export function Sidebar() {
+export function Sidebar({ className = '', mobile = false, onClose }: SidebarProps) {
   const { user, logout } = useAuth()
   const [companyLogoFailed, setCompanyLogoFailed] = useState(false)
   const isPlatformAdmin =
@@ -113,8 +120,10 @@ export function Sidebar() {
   }, [user?.company?.logo])
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A]">
-      <div className="flex h-[74px] items-center gap-3 border-b border-slate-200 px-5 dark:border-[#343942]">
+    <aside
+      className={`${mobile ? 'flex flex-col' : 'hidden w-64 shrink-0 lg:flex'} border-r border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}
+    >
+      <div className="flex h-[74px] shrink-0 items-center gap-3 border-b border-slate-200 px-5 dark:border-[#343942]">
         {user?.company?.logo && !companyLogoFailed ? (
           <img
             alt=""
@@ -133,14 +142,24 @@ export function Sidebar() {
             <Boxes aria-hidden="true" size={20} />
           </div>
         )}
-        <div>
-          <p className="text-sm font-semibold text-slate-900 dark:text-[#E5E7EB]">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold text-slate-900 dark:text-[#E5E7EB]">
             {isPlatformAdmin ? 'Platform Admin' : user?.company?.name ?? 'Hisaab Hub'}
           </p>
           <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">
             {isPlatformAdmin ? 'Hisaab Hub Platform' : 'Inventory & Accounts'}
           </p>
         </div>
+        {mobile && (
+          <button
+            aria-label="Close navigation menu"
+            className="ml-auto inline-flex h-9 min-h-9 min-w-9 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:bg-[#2A2E35] dark:hover:text-[#E5E7EB]"
+            onClick={onClose}
+            type="button"
+          >
+            <X aria-hidden="true" size={18} />
+          </button>
+        )}
       </div>
 
       <nav aria-label="Main navigation" className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
@@ -168,6 +187,7 @@ export function Sidebar() {
                     }
                     end={to === '/'}
                     key={to}
+                    onClick={mobile ? onClose : undefined}
                     to={to}
                   >
                     {({ isActive }) => (

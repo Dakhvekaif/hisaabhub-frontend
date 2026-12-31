@@ -244,7 +244,7 @@ export function LedgerStatementDrawer({
                 type={statement.opening_balance_type}
                 value={statement.opening_balance}
               />
-              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#343942]">
+              <div className="w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 dark:border-[#343942]">
                 <table className="w-full min-w-[780px] text-left text-sm">
                   <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                     <tr>

@@ -261,7 +261,7 @@ function ConfirmationDialog({
       <section
         aria-labelledby="invoice-action-title"
         aria-modal="true"
-        className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+        className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
         role="alertdialog"
       >
         <h2
@@ -711,7 +711,7 @@ export function SalesInvoiceDetailPage() {
             Invoice items
           </h2>
         </header>
-        <div className="overflow-x-auto">
+        <div className="w-full min-w-0 overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
             <thead className="bg-slate-50 text-xs font-medium text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
               <tr>

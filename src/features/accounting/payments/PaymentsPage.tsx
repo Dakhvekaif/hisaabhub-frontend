@@ -228,7 +228,7 @@ export function PaymentsPage() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="relative min-w-[220px] flex-1">
+            <label className="relative w-full sm:min-w-[220px] sm:flex-1">
               <span className="sr-only">Search payments</span>
               <Search
                 aria-hidden="true"
@@ -248,7 +248,7 @@ export function PaymentsPage() {
             <label>
               <span className="sr-only">Filter payments by status</span>
               <select
-                className="min-w-[155px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB]"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-[#343942] dark:bg-[#2A2E35] dark:text-[#E5E7EB] sm:min-w-[155px] sm:w-auto"
                 onChange={(event) => {
                   setStatus(event.target.value as PaymentStatusFilter)
                   setPage(1)
@@ -294,7 +294,7 @@ export function PaymentsPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[1250px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-[#2A2E35] dark:text-[#9CA3AF]">
                 <tr>
@@ -385,7 +385,7 @@ export function PaymentsPage() {
           <section
             aria-labelledby="cancel-payment-title"
             aria-modal="true"
-            className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
+            className="w-[calc(100vw-2rem)] max-h-[90dvh] max-w-md overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A]"
             role="dialog"
           >
             <h2

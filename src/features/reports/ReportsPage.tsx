@@ -316,7 +316,7 @@ function IncomeVsExpense({ data }: { data: IncomeVsExpenseReportData }) {
             No monthly activity for this period.
           </p>
         ) : (
-          <div className="mt-2 overflow-x-auto">
+          <div className="mt-2 w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-[#343942] dark:text-[#9CA3AF]">
@@ -422,7 +422,7 @@ export function ReportsPage() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-[#E5E7EB]">
@@ -496,12 +496,12 @@ export function ReportsPage() {
 
       <nav
         aria-label="Report tabs"
-        className="flex gap-5 border-b border-slate-200 dark:border-[#343942]"
+        className="flex gap-5 overflow-x-auto border-b border-slate-200 dark:border-[#343942]"
         role="tablist"
       >
         <button
           aria-selected={activeTab === 'balance-sheet'}
-          className={`border-b-2 px-1 pb-3 text-sm font-medium ${
+          className={`shrink-0 whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-medium ${
             activeTab === 'balance-sheet'
               ? 'border-slate-900 text-slate-900 dark:border-[#60A5FA] dark:text-[#E5E7EB]'
               : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#E5E7EB]'
@@ -514,7 +514,7 @@ export function ReportsPage() {
         </button>
         <button
           aria-selected={activeTab === 'income-vs-expense'}
-          className={`border-b-2 px-1 pb-3 text-sm font-medium ${
+          className={`shrink-0 whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-medium ${
             activeTab === 'income-vs-expense'
               ? 'border-slate-900 text-slate-900 dark:border-[#60A5FA] dark:text-[#E5E7EB]'
               : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#E5E7EB]'
@@ -530,7 +530,7 @@ export function ReportsPage() {
       {activeTab === 'balance-sheet' ? (
         <section
           aria-labelledby="balance-sheet-heading"
-          className="rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A] sm:p-6"
+          className="min-w-0 rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A] sm:p-6"
           role="tabpanel"
         >
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-4 dark:border-[#343942]">
@@ -579,7 +579,7 @@ export function ReportsPage() {
       ) : (
         <section
           aria-labelledby="income-vs-expense-heading"
-          className="rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A] sm:p-6"
+          className="min-w-0 rounded-lg border border-slate-200 bg-white p-5 dark:border-[#343942] dark:bg-[#22252A] sm:p-6"
           role="tabpanel"
         >
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-4 dark:border-[#343942]">
