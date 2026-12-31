@@ -121,7 +121,7 @@ export function Sidebar({ className = '', mobile = false, onClose }: SidebarProp
 
   return (
     <aside
-      className={`${mobile ? 'flex flex-col' : 'hidden w-64 shrink-0 lg:flex'} border-r border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}
+      className={`flex h-full w-full min-w-0 flex-col border-r border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}
     >
       <div className="flex h-[74px] shrink-0 items-center gap-3 border-b border-slate-200 px-5 dark:border-[#343942]">
         {user?.company?.logo && !companyLogoFailed ? (
@@ -162,7 +162,7 @@ export function Sidebar({ className = '', mobile = false, onClose }: SidebarProp
         )}
       </div>
 
-      <nav aria-label="Main navigation" className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
+      <nav aria-label="Main navigation" className="min-h-0 flex-1 space-y-5 overflow-x-hidden overflow-y-auto px-3 py-5">
         {visibleSections.map((section) => {
           const visibleLinks = section.links.filter(
             (link) =>
@@ -205,7 +205,7 @@ export function Sidebar({ className = '', mobile = false, onClose }: SidebarProp
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-4 dark:border-[#343942]">
+      <div className="shrink-0 border-t border-slate-200 p-4 dark:border-[#343942]">
         <div className="flex items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-700 dark:bg-[#2A2E35] dark:text-[#E5E7EB]">
             {displayName.charAt(0).toUpperCase()}

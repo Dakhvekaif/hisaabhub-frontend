@@ -70,7 +70,7 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen min-w-0 bg-slate-50 dark:bg-[#191B1F]">
-      <Sidebar className="hidden lg:flex" />
+      <Sidebar className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:h-screen lg:sticky lg:top-0" />
       <div
         aria-hidden={!mobileSidebarOpen}
         className={`fixed inset-0 z-50 lg:hidden ${mobileSidebarOpen ? '' : 'pointer-events-none'}`}
@@ -86,7 +86,7 @@ export function AppShell() {
           type="button"
         />
         <Sidebar
-          className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transition-transform duration-200 ease-out ${
+          className={`fixed inset-y-0 left-0 z-50 max-w-[85vw] transition-transform duration-200 ease-out ${
             mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
           mobile

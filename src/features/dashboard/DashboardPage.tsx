@@ -222,11 +222,11 @@ function OperationalStrip({ data }: { data: DashboardData }) {
   ]
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-[#343942] dark:bg-[#22252A] sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid min-w-0 grid-cols-1 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-[#343942] dark:border-[#343942] dark:bg-[#22252A] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
       {items.map((item) => (
-        <div className="min-w-0" key={item.label}>
+        <div className="flex min-w-0 flex-col gap-1 px-4 py-3" key={item.label}>
           <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">{item.label}</p>
-          <p className="mt-1 text-right text-sm font-semibold text-slate-800 tabular-nums dark:text-[#E5E7EB]">{item.value}</p>
+          <p className="text-right text-sm font-semibold text-slate-800 tabular-nums dark:text-[#E5E7EB]">{item.value}</p>
         </div>
       ))}
     </div>
