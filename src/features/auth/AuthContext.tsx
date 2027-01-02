@@ -49,9 +49,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } else if (user.is_superuser) {
       document.title = 'Hisaab Hub · Platform'
     } else {
-      document.title = user.company?.name
-        ? `${user.company.name} · Hisaab Hub`
-        : 'Hisaab Hub'
+      // TODO(revert-tenant-branding): document.title = user.company?.name
+      // TODO(revert-tenant-branding):   ? `${user.company.name} · Hisaab Hub`
+      // TODO(revert-tenant-branding):   : 'Hisaab Hub'
+      document.title = 'Hisaab Hub'
     }
   }, [user])
 

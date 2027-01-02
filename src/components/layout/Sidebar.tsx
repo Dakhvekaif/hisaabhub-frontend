@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+// TODO(revert-tenant-branding): import { useEffect, useState } from 'react'
+// TODO(revert-tenant-branding): import { Boxes } from 'lucide-react'
 import {
-  Boxes,
   Building2,
   X,
   LayoutDashboard,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { cn } from '../../lib/cn'
-import { resolveMediaUrl } from '../../lib/api'
+// TODO(revert-tenant-branding): import { resolveMediaUrl } from '../../lib/api'
 import {
   hasModuleAccess,
   isCompanyAdmin,
@@ -107,7 +107,7 @@ const platformSections: SidebarSection[] = [
 
 export function Sidebar({ className = '', mobile = false, onClose }: SidebarProps) {
   const { user, logout } = useAuth()
-  const [companyLogoFailed, setCompanyLogoFailed] = useState(false)
+  // TODO(revert-tenant-branding): const [companyLogoFailed, setCompanyLogoFailed] = useState(false)
   const isPlatformAdmin =
     user?.is_superuser === true && user.company === null
   const visibleSections = isPlatformAdmin ? platformSections : sections
@@ -115,15 +115,17 @@ export function Sidebar({ className = '', mobile = false, onClose }: SidebarProp
     ? `${user.first_name} ${user.last_name ?? ''}`.trim()
     : user?.username ?? 'Team member'
 
-  useEffect(() => {
-    setCompanyLogoFailed(false)
-  }, [user?.company?.logo])
+  // TODO(revert-tenant-branding): useEffect(() => {
+  // TODO(revert-tenant-branding):   setCompanyLogoFailed(false)
+  // TODO(revert-tenant-branding): }, [user?.company?.logo])
 
   return (
     <aside
       className={`flex h-full w-full min-w-0 flex-col border-r border-slate-200 bg-white dark:border-[#343942] dark:bg-[#22252A] ${className}`}
     >
       <div className="flex h-[74px] shrink-0 items-center gap-3 border-b border-slate-200 px-5 dark:border-[#343942]">
+        {/* TODO(revert-tenant-branding): restore tenant company logo, fallback, and uploaded logo handling. */}
+        {/*
         {user?.company?.logo && !companyLogoFailed ? (
           <img
             alt=""
@@ -142,9 +144,16 @@ export function Sidebar({ className = '', mobile = false, onClose }: SidebarProp
             <Boxes aria-hidden="true" size={20} />
           </div>
         )}
+        */}
+        <img
+          alt="Hisaab Hub"
+          className="size-10 rounded-lg border border-slate-200 bg-white object-contain p-1 dark:border-[#343942]"
+          src="/hisaabhub.jpg"
+        />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-slate-900 dark:text-[#E5E7EB]">
-            {isPlatformAdmin ? 'Platform Admin' : user?.company?.name ?? 'Hisaab Hub'}
+            {/* TODO(revert-tenant-branding): {isPlatformAdmin ? 'Platform Admin' : user?.company?.name ?? 'Hisaab Hub'} */}
+            {isPlatformAdmin ? 'Hisaab Hub Platform' : 'Hisaab Hub'}
           </p>
           <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">
             {isPlatformAdmin ? 'Hisaab Hub Platform' : 'Inventory & Accounts'}
